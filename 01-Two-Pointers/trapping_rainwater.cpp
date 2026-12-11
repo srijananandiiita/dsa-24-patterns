@@ -31,3 +31,32 @@ class Solution {
               return water;
           }
       };
+
+//Brute Force Solution with O(n) extra space 
+class Solution {
+    public:
+        int trap(vector<int>& height) {
+            int n=height.size();
+            vector<int>lhmax(n);
+            vector<int>rhmax(n);
+            int lhmx=height[0];
+            int rhmx=height[n-1];
+            for(int i=0;i<n;i++){
+                if(lhmx<height[i]){
+                    lhmx=height[i];
+                }
+                lhmax[i]=lhmx;
+            }
+            for(int i=n-1;i>=0;i--){
+                if(rhmx<height[i]){
+                    rhmx=height[i];
+                }
+                rhmax[i]=rhmx;
+            }
+            int sum = 0;
+            for(int i=0;i<n;i++){
+                sum+=min(lhmax[i],rhmax[i])-height[i];
+            }
+            return sum;
+        }
+    };
