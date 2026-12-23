@@ -25,38 +25,27 @@ public:
     }
 };
 
-//Optimal Approach 
+//My Optimal Approach
 class Solution {
-      public:
-          int longestMountain(vector<int>& arr) {
-              int n = arr.size();
-              int maxLen = 0;
-              int base = 0;
-      
-              while (base < n) {
-                  int end = base;
-      
-                  // 1. Check if `base` can start an upward slope
-                  if (end + 1 < n && arr[end] < arr[end + 1]) {
-                      // Walk up to the peak
-                      while (end + 1 < n && arr[end] < arr[end + 1]) {
-                          end++;
-                      }
-      
-                      // 2. Check if the peak actually has a downward slope
-                      if (end + 1 < n && arr[end] > arr[end + 1]) {
-                          // Walk down to the right base
-                          while (end + 1 < n && arr[end] > arr[end + 1]) {
-                              end++;
-                          }
-                          maxLen = max(maxLen, end - base + 1);
-                      }
-                  }
-      
-                  // Jump to the end of the current mountain (or advance by 1 if flat/downhill)
-                  base = max(end, base + 1);
-              }
-      
-              return maxLen;
-          }
-      };
+    public:
+        int longestMountain(vector<int>& arr) {
+            int len = 0; int mxlen =0; int n=arr.size(); int i=1;
+            while(i<n){
+                int d1=1; int d2=0;
+                while(i<n && arr[i-1]<arr[i]){
+                    d1++; i++;
+                }
+                while(d1>1 && i<n && arr[i-1]>arr[i]){
+                    d2++; i++;
+                } 
+                if(d2==0) i++;
+                if(d1==1 || d2==0){
+                    continue;
+                }
+                else{
+                    mxlen = max(mxlen,d1+d2);
+                }
+            }
+            return mxlen;
+        }
+    };
